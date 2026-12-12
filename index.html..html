@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مخطّطي الأسبوعي</title>
+<meta name="description" content="مخطط أسبوعي بالعربية يمتد حتى يناير 2030، فيه تقويم أسبوعي وقائمة تحقق للمواعيد والمهام والاختبارات والمذاكرة، وقسم لحفظ المراجع والروابط. يشبه تطبيقات التخطيط الدراسي وتقويم الأسبوع.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6a65;--line:#e4e2da;--acc:#2f5d50;--accbg:#e3efe9;
+--appt:#2a6fdb;--task:#0f9d7a;--exam:#d6453d;--study:#b7791f;box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161715;--card:#222320;--ink:#ecebe6;--mute:#a19f97;--line:#363630;--acc:#7fc4ad;--accbg:#27382f;--appt:#6ea3f5;--task:#4cc9a6;--exam:#ff7b72;--study:#e5b454}}
+:root[data-theme="dark"]{--bg:#161715;--card:#222320;--ink:#ecebe6;--mute:#a19f97;--line:#363630;--acc:#7fc4ad;--accbg:#27382f;--appt:#6ea3f5;--task:#4cc9a6;--exam:#ff7b72;--study:#e5b454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:4px 0 2px}
+.sub{color:var(--mute);font-size:.85rem;margin-bottom:10px}
+.tabs{display:flex;gap:6px;margin:10px 0;overflow-x:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.tab,.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;cursor:pointer}
+.tab.on,.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+:root[data-theme="dark"] .tab.on,:root[data-theme="dark"] .btn.pri{color:#111}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.nav .t{flex:1;text-align:center;font-weight:700;min-width:140px}
+.next{background:var(--accbg);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:.9rem}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+@media(max-width:760px){.week{grid-template-columns:1fr}}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:120px}
+.day.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.dh{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;margin-bottom:6px}
+.dh b{font-size:.95rem}
+.add{border:none;background:var(--accbg);color:var(--acc);border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:1.1rem}
+.it{display:flex;gap:6px;align-items:flex-start;border-inline-start:4px solid var(--c);background:var(--bg);border-radius:8px;padding:5px 7px;margin-bottom:5px;font-size:.85rem}
+.it.done .tt{text-decoration:line-through;color:var(--mute)}
+.it .tt{flex:1;cursor:pointer;word-break:break-word}
+.it small{color:var(--mute);display:block}
+.x{border:none;background:none;color:var(--mute);cursor:pointer;padding:0 2px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.grp{font-weight:700;margin:14px 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 12px;cursor:pointer;background:var(--card);font-size:.85rem}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-inline-end:5px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--acc)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(94vw,420px);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+label{display:block;font-size:.85rem;color:var(--mute);margin-top:8px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px;background:var(--bg)}
+a{color:var(--acc)}
+.foot{color:var(--mute);font-size:.75rem;margin:18px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>مخطّطي الأسبوعي</h1>
+<div class="sub">من اليوم حتى يناير 2030 · الأسبوع يبدأ السبت · <span id="stat">محلي فقط</span> <button class="chip" id="auth" style="display:none"></button></div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+<div class="foot">بياناتك تُحفظ في هذا المتصفح، وتتزامن بين أجهزتك إذا فعّلتِ تسجيل الدخول. استخدمي النسخ الاحتياطي من تبويب «المراجع» عند الحاجة.</div>
+</div>
+
+<dialog id="dlg">
+<h3 id="dt" style="margin:0 0 4px">إضافة</h3>
+<label>النوع<select id="f-type"></select></label>
+<label>العنوان<input id="f-t" maxlength="120"></label>
+<label>التاريخ<input id="f-d" type="date"></label>
+<label>الوقت (اختياري)<input id="f-tm" type="time"></label>
+<label>رابط مرجع (اختياري، https)<input id="f-r" type="url" dir="ltr" placeholder="https://"></label>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="btn pri" id="save">حفظ</button><button class="btn" id="cancel">إلغاء</button></div>
+</dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const TYPES={appt:['موعد','var(--appt)'],task:['مهمة','var(--task)'],exam:['اختبار','var(--exam)'],study:['مذاكرة','var(--study)']};
+const MIN=new Date(2026,11,1),MAX=new Date(2030,0,31);
+const DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+let S={items:[],refs:[]},tab='week',filter='all',refTag='all';
+try{const r=localStorage.getItem('planner-v1');if(r)S=JSON.parse(r)}catch(e){}
+if(!S.items)S.items=[];if(!S.refs)S.refs=[];
+const save=()=>{try{localStorage.setItem('planner-v1',JSON.stringify(S))}catch(e){}sync()};
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const wk=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+1)%7));return x};
+const fmt=d=>d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long'});
+const fmtY=d=>d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const safe=u=>/^https:\/\//i.test(u||'')?u:'';
+function h(t,a,...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(n==='class')e.className=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else if(n==='style')e.style.cssText=v;else e.setAttribute(n,v)}
+k.flat().forEach(c=>e.append(c))
+return e}
+let cur=wk(new Date());
+const clampW=d=>{const lo=wk(MIN),hi=wk(MAX);return d<lo?lo:d>hi?hi:d};
+cur=clampW(cur);
+
+function renderTabs(){const t=document.getElementById('tabs');t.replaceChildren(
+...[['week','الأسبوع'],['list','قائمة التحقق'],['refs','المراجع']].map(([k,l])=>h('button',{class:'tab'+(tab===k?' on':''),onclick:()=>{tab=k;render()}},l)))}
+
+function itemEl(it){const c=TYPES[it.type]||TYPES.task;
+const tt=h('div',{class:'tt',onclick:()=>{it.done=!it.done;save();render()}},it.t,
+ (it.tm?h('small',{},it.tm):''),);
+const box=h('input',{type:'checkbox',style:'width:auto;margin-top:3px',onchange:()=>{it.done=box.checked;save();render()}});box.checked=!!it.done;
+const els=[box,tt];
+if(safe(it.r))els.push(h('a',{href:safe(it.r),target:'_blank',rel:'noopener',title:'مرجع'},'↗'));
+els.push(h('button',{class:'x',title:'حذف',onclick:()=>{if(!it.confirm){it.confirm=1;setTimeout(()=>{delete it.confirm},2500);render();return}S.items=S.items.filter(x=>x.id!==it.id);save();render()}},it.confirm?'تأكيد؟':'✕'));
+const e=h('div',{class:'it'+(it.done?' done':''),style:'--c:'+c[1]},els);
+e.title=c[0];return e}
+
+function sortItems(a,b){return (a.d+(a.tm||'99')).localeCompare(b.d+(b.tm||'99'))}
+
+function renderWeek(v){
+const end=new Date(cur);end.setDate(end.getDate()+6);
+const prev=new Date(cur);prev.setDate(prev.getDate()-7);const nxt=new Date(cur);nxt.setDate(nxt.getDate()+7);
+const jump=h('input',{type:'date',min:ds(MIN),max:ds(MAX),style:'width:auto',onchange:e=>{if(e.target.value){cur=clampW(wk(pd(e.target.value)));render()}}});
+v.append(h('div',{class:'nav'},
+ h('button',{class:'btn',onclick:()=>{cur=clampW(prev);render()}},'→ السابق'),
+ h('div',{class:'t'},fmt(cur)+' – '+fmtY(end)),
+ h('button',{class:'btn',onclick:()=>{cur=clampW(nxt);render()}},'التالي ←'),
+ h('button',{class:'btn',onclick:()=>{cur=clampW(wk(new Date()));render()}},'اليوم'),jump));
+const today=ds(new Date());
+const ex=S.items.filter(i=>i.type==='exam'&&!i.done&&i.d>=today).sort(sortItems)[0];
+if(ex){const n=Math.round((pd(ex.d)-pd(today))/864e5);v.append(h('div',{class:'next'},'أقرب اختبار: '+ex.t+' · '+(n===0?'اليوم':n===1?'غدًا':'بعد '+n+' يومًا')))}
+const g=h('div',{class:'week'});
+for(let i=0;i<7;i++){const d=new Date(cur);d.setDate(d.getDate()+i);const k=ds(d);
+ const its=S.items.filter(x=>x.d===k).sort(sortItems);
+ g.append(h('div',{class:'day'+(k===today?' today':'')},
+  h('div',{class:'dh'},h('span',{},h('b',{},DAYS[i]+' '),fmt(d)),h('button',{class:'add',title:'إضافة',onclick:()=>openDlg(k)},'+')),
+  its.map(itemEl)))}
+v.append(g)}
+
+function renderList(v){
+const chips=h('div',{class:'chips'},[['all','الكل'],...Object.entries(TYPES).map(([k,x])=>[k,x[0]])].map(([k,l])=>h('div',{class:'chip'+(filter===k?' on':''),onclick:()=>{filter=k;render()}},l)));
+const all=S.items.filter(i=>filter==='all'||i.type===filter);
+const dn=all.filter(i=>i.done).length;
+v.append(chips,h('div',{},'المنجز: '+dn+' من '+all.length),h('div',{class:'bar'},h('i',{style:'width:'+(all.length?dn/all.length*100:0)+'%'})));
+v.append(h('button',{class:'btn pri',onclick:()=>openDlg(ds(new Date()))},'+ إضافة'));
+const today=ds(new Date());
+const groups=[['متأخرة',all.filter(i=>!i.done&&i.d<today)],['قادمة',all.filter(i=>!i.done&&i.d>=today)],['منجزة',all.filter(i=>i.done)]];
+for(const[n,a]of groups){if(!a.length)continue;v.append(h('div',{class:'grp'},n+' ('+a.length+')'));
+ a.sort(sortItems).forEach(it=>{const c=TYPES[it.type]||TYPES.task;
+  const r=itemEl(it);r.prepend(h('span',{style:'color:var(--mute);font-size:.75rem;white-space:nowrap'},fmt(pd(it.d))));v.append(r)})}
+if(!all.length)v.append(h('div',{class:'sub',style:'margin-top:14px'},'لا يوجد شيء هنا بعد، أضيفي أول عنصر.'))}
+
+function renderRefs(v){
+const tags=['all',...new Set(S.refs.map(r=>r.tag).filter(Boolean))];
+const t=h('input',{placeholder:'عنوان المرجع'}),u=h('input',{type:'url',dir:'ltr',placeholder:'https://  (اختياري)'}),g=h('input',{placeholder:'وسم: مادة أو موضوع'}),n=h('textarea',{rows:2,placeholder:'ملاحظة'});
+v.append(h('div',{class:'row'},h('b',{},'إضافة مرجع'),t,u,g,n,h('button',{class:'btn pri',style:'margin-top:8px',onclick:()=>{
+ if(!t.value.trim())return;S.refs.unshift({id:uid(),t:t.value.trim(),u:u.value.trim(),tag:g.value.trim(),n:n.value.trim()});save();render()}},'حفظ المرجع')));
+v.append(h('div',{class:'chips'},tags.map(k=>h('div',{class:'chip'+(refTag===k?' on':''),onclick:()=>{refTag=k;render()}},k==='all'?'الكل':k))));
+S.refs.filter(r=>refTag==='all'||r.tag===refTag).forEach(r=>{
+ v.append(h('div',{class:'row'},
+  h('div',{},safe(r.u)?h('a',{href:safe(r.u),target:'_blank',rel:'noopener'},r.t):h('b',{},r.t),r.tag?h('span',{class:'chip',style:'margin-inline-start:8px;cursor:default'},r.tag):''),
+  r.n?h('div',{class:'sub',style:'margin:4px 0 0'},r.n):'',
+  h('button',{class:'x',onclick:()=>{S.refs=S.refs.filter(x=>x.id!==r.id);save();render()}},'حذف')))});
+const bk=h('div',{class:'row'},h('b',{},'نسخة احتياطية'),h('div',{class:'sub'},'انسخي النص أو الصقيه لاستعادة بياناتك على جهاز آخر.'));
+const ta=h('textarea',{rows:3,dir:'ltr'});
+bk.append(ta,h('div',{style:'display:flex;gap:8px;margin-top:6px'},
+ h('button',{class:'btn',onclick:()=>{ta.value=JSON.stringify({items:S.items,refs:S.refs});ta.select()}},'تصدير'),
+ h('button',{class:'btn',onclick:()=>{try{const o=JSON.parse(ta.value);if(Array.isArray(o.items)&&Array.isArray(o.refs)){S={items:o.items,refs:o.refs};save();render()}}catch(e){ta.value='نص غير صالح'}}},'استيراد')));
+v.append(bk)}
+
+function render(){renderTabs();const v=document.getElementById('view');v.replaceChildren();
+ if(tab==='week')renderWeek(v);else if(tab==='list')renderList(v);else renderRefs(v)}
+
+const dlg=document.getElementById('dlg'),ft=document.getElementById('f-type');
+Object.entries(TYPES).forEach(([k,x])=>ft.append(h('option',{value:k},x[0])));
+function openDlg(d){['f-t','f-tm','f-r'].forEach(i=>document.getElementById(i).value='');
+ const fd=document.getElementById('f-d');fd.min=ds(MIN);fd.max=ds(MAX);fd.value=d;dlg.showModal()}
+document.getElementById('cancel').onclick=()=>dlg.close();
+document.getElementById('save').onclick=()=>{
+ const t=document.getElementById('f-t').value.trim(),d=document.getElementById('f-d').value;if(!t||!d)return;
+ S.items.push({id:uid(),t,d,tm:document.getElementById('f-tm').value,type:ft.value,done:false,r:document.getElementById('f-r').value.trim()});
+ save();dlg.close();render()};
+render();
+
+/* ===== المزامنة الاختيارية عبر Firebase ===== */
+// الصقي إعدادات مشروعك هنا (انظري خطوات الإعداد). اتركيها null للعمل محليًا فقط.
+const FIREBASE_CONFIG=null;
+/* مثال:
+const FIREBASE_CONFIG={apiKey:"...",authDomain:"...firebaseapp.com",projectId:"...",appId:"..."};
+*/
+const stat=document.getElementById('stat'),authBtn=document.getElementById('auth');
+let fdb=null,fuid=null,remote={items:{},refs:{}},ready={items:false,refs:false},lastS='',unsubs=[];
+const clean=x=>{const c={...x};delete c.confirm;return c};
+const fcol=k=>fdb.collection('users').doc(fuid).collection(k);
+function sync(){
+ if(!fdb||!fuid)return;
+ for(const k of ['items','refs']){
+  if(!ready[k])continue;
+  const col=fcol(k),cur={};
+  S[k].forEach(x=>{cur[x.id]=JSON.stringify(clean(x))});
+  for(const id in cur){if(remote[k][id]!==cur[id]){const old=remote[k][id];remote[k][id]=cur[id];
+   col.doc(id).set(JSON.parse(cur[id])).catch(()=>{if(old===undefined)delete remote[k][id];else remote[k][id]=old;stat.textContent='تعذّرت المزامنة'})}}
+  for(const id in remote[k]){if(!(id in cur)){delete remote[k][id];col.doc(id).delete().catch(()=>{stat.textContent='تعذّرت المزامنة'})}}
+ }}
+function startSync(){
+ stat.textContent='يتزامن…';
+ ['items','refs'].forEach(k=>{let first=true;
+  unsubs.push(fcol(k).onSnapshot(snap=>{
+   if(snap.metadata.fromCache)return;
+   const list=snap.docs.map(d=>({...d.data(),id:d.id}));
+   remote[k]={};list.forEach(x=>{remote[k][x.id]=JSON.stringify(clean(x))});
+   if(first){first=false;const ids=new Set(list.map(x=>x.id));S[k]=list.concat(S[k].filter(x=>!ids.has(x.id)))}
+   else S[k]=list;
+   ready[k]=true;
+   if(ready.items&&ready.refs)stat.textContent='متزامن ✓';
+   const now=JSON.stringify(S);
+   if(now!==lastS){lastS=now;render()}
+   save();
+  },()=>{stat.textContent='تعذّرت المزامنة'}));
+ });
+}
+function initSync(){
+ if(!FIREBASE_CONFIG||!window.firebase){stat.textContent='محلي فقط';return}
+ try{
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const auth=firebase.auth();fdb=firebase.firestore();
+  authBtn.style.display='inline-block';
+  auth.onAuthStateChanged(u=>{
+   unsubs.forEach(f=>f());unsubs=[];ready={items:false,refs:false};remote={items:{},refs:{}};
+   if(!u){fuid=null;stat.textContent='محلي فقط';authBtn.textContent='تسجيل الدخول للمزامنة';
+    authBtn.onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>{stat.textContent='تعذّر تسجيل الدخول'});return}
+   fuid=u.uid;authBtn.textContent='خروج';authBtn.onclick=()=>auth.signOut();startSync();
+  });
+ }catch(e){stat.textContent='محلي فقط'}
+}
+initSync();
+</script>
+</body>
+</html>
